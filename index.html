@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Dika Portfolio.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Home Section */
+        .home {
+            text-align: center;
+            color: white;
+        }
+
+        .home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .home .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card::after {
+            content: "Klik untuk melihat karya";
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-card:hover::after {
+            opacity: 1;
+        }
+
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #667eea;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .modal-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 150px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .achievement-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .achievement-list li {
+            background: #f8f9fa;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .skill-item {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: #f8f9fa;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .portfolio-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .submit-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .home h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .skills-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Portofolio</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="scrollToSection('home')">Beranda</a></li>
+                <li><a href="#about" onclick="scrollToSection('about')">Tentang</a></li>
+                <li><a href="#skills" onclick="scrollToSection('skills')">Keahlian</a></li>
+                <li><a href="#portfolio" onclick="scrollToSection('portfolio')">Karya</a></li>
+                <li><a href="#contact" onclick="scrollToSection('contact')">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+        <div class="container">
+            <h1>Hello There :)</h1>
+            <p class="subtitle">Hope You Enjoy It</p>
+            <a href="#about" class="cta-button" onclick="scrollToSection('about')">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title fade-in">Tentang Saya</h2>
+            <div class="about-content fade-in">
+                <div class="about-image">
+                    <div class="profile-img">👤</div>
+                </div>
+                <div class="about-text">
+                    <p>Halo, saya Andhika Farrel, seorang remaja yang  duduk di bangku SMKN 3 Balikpapan, saya memlih jurusan Teknik Komputer dan Jaringan (TKJ) karena saya memiliki ketertarikan yang besar pada dunia teknologi, khususnya dalam bidang jaringan komputer, pemrograman, serta pengembangan sistem berbasis IoT.</p>
+                    <br>
+                    <p>Bagi saya, belajar bukan hanya sebatas kewajiban, melainkan juga cara untuk mengeksplorasi kemampuan diri dan menemukan potensi baru. Melalui portofolio ini, saya ingin berbagi tentang pengalaman, keterampilan, serta beberapa proyek yang pernah saya kerjakan. Harapan saya, portofolio ini dapat menjadi gambaran perjalanan belajar saya sekaligus membuka kesempatan untuk berkembang lebih jauh di masa depan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title fade-in">Hobby saya</h2>
+            <div class="skills-grid">
+                <div class="skill-card fade-in" onclick="openModal('readingModal')">
+                    <div class="skill-icon">🌐</div>
+                    <h3>Membaca dan mencari</h3>
+                    <p>Menonton dan mendengarkan banyak referensi belajar</p>
+                </div>
+                <div class="skill-card fade-in" onclick="openModal('designModal')">
+                    <div class="skill-icon">🎨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Figma, Adobe XD, Photoshop, Wireframing</p>
+                </div>
+                <div class="skill-card fade-in" onclick="openModal('editingModal')">
+                    <div class="skill-icon">📱</div>
+                    <h3>Editing</h3>
+                    <p>Capcut, After Effect</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal untuk Membaca dan Mencari -->
+    <div id="readingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title">📚 Membaca dan Mencari Ilmu</h2>
+                <p class="modal-subtitle">Koleksi sumber channel belajar  saya</p>
+            </div>
+            
+            <div class="gallery">
+                <div class="gallery-item">📖 Eduversal Indonesia</div>
+                <div class="gallery-item">🎥 Hujan Tanda Tanya</div>
+                <div class="gallery-item">📄 jerome Polin</div>
+                <div class="gallery-item">🔬 RuangGuru</div>
+            </div>
+
+            <h3>🏆 Pencapaian Belajar:</h3>
+            <ul class="achievement-list">
+                <li>✅ Mengetahui dasar-dasar Matematika dan fisika melalui channel tertentu</li>
+                <li>✅ Mengikuti 20+ video course tentang programming</li>
+                <li>✅ Membaca 50+ artikel teknologi terbaru setiap bulan</li>
+                <li>✅ Aktif mencari persoalan tentang ujian sekolah </li>
+            </ul>
+
+            <h3>📚 Sumber Belajar Favorit:</h3>
+            <div class="skills-list">
+                <div class="skill-item">YouTube Tutorials</div>
+                <div class="skill-item">Ruang Guru</div>
+                <div class="skill-item">GitHub Documentation</div>
+                <div class="skill-item">W3Schools</div>
+                <div class="skill-item">Khan Academy</div>
+                <div class="skill-item">Coursera</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk UI/UX Design -->
+    <div id="designModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title">🎨 UI/UX Design Portfolio</h2>
+                <p class="modal-subtitle">Karya desain interface dan pengalaman pengguna</p>
+            </div>
+            
+            <div class="gallery">
+                <div class="gallery-item">📱 Mobile App Design</div>
+                <div class="gallery-item">💻 Website Mockup</div>
+                <div class="gallery-item">🎯 Logo Design</div>
+                <div class="gallery-item">🖼️ Banner Design</div>
+                <div class="gallery-item">📊 Dashboard UI</div>
+                <div class="gallery-item">🛒 E-commerce Layout</div>
+            </div>
+
+            <h3>🛠️ Tools yang Saya Kuasai:</h3>
+            <div class="skills-list">
+                <div class="skill-item">Figma</div>
+                <div class="skill-item">Adobe XD</div>
+                <div class="skill-item">Photoshop</div>
+                <div class="skill-item">Canva</div>
+                <div class="skill-item">Wireframing</div>
+                <div class="skill-item">Prototyping</div>
+            </div>
+
+            <h3>🏆 Proyek Design:</h3>
+            <ul class="achievement-list">
+                <li>🎨 Design website portfolio untuk teman sekelas</li>
+                <li>📱 Mockup aplikasi mobile untuk project sekolah</li>
+                <li>🎯 Logo dan branding untuk event sekolah</li>
+                <li>📊 Interface dashboard monitoring untuk lab komputer</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal untuk Editing -->
+    <div id="editingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title">🎬 Video Editing Portfolio</h2>
+                <p class="modal-subtitle">Karya editing video dan konten multimedia</p>
+            </div>
+            
+            <div class="gallery">
+                <div class="gallery-item">🎥 Event School Video</div>
+                <div class="gallery-item">📹 Tutorial Editing</div>
+                <div class="gallery-item">🎞️ Short Film</div>
+                <div class="gallery-item">📱 Social Media Content</div>
+                <div class="gallery-item">🎪 Motion Graphics</div>
+                <div class="gallery-item">🎵 Music Video</div>
+            </div>
+
+            <h3>🛠️ Software Editing:</h3>
+            <div class="skills-list">
+                <div class="skill-item">CapCut</div>
+                <div class="skill-item">After Effects</div>
+                <div class="skill-item">Premiere Pro</div>
+                <div class="skill-item">DaVinci Resolve</div>
+                <div class="skill-item">Filmora</div>
+            </div>
+
+            <h3>🏆 Hasil Karya:</h3>
+            <ul class="achievement-list">
+                <li>🎬 Video dokumenter kegiatan sekolah (10+ video)</li>
+                <li>📱 Konten social media untuk OSIS (50+ posts)</li>
+                <li>🎥 Tutorial cara install software untuk teman-teman</li>
+                <li>🎞️ Short movie project untuk mata pelajaran bahasa</li>
+                <li>🎪 Motion graphics untuk presentasi project TKJ</li>
+            </ul>
+
+            <h3>🎯 Spesialisasi:</h3>
+            <div class="skills-list">
+                <div class="skill-item">Color Grading</div>
+                <div class="skill-item">Motion Graphics</div>
+                <div class="skill-item">Audio Sync</div>
+                <div class="skill-item">Transitions</div>
+                <div class="skill-item">Text Animation</div>
+                <div class="skill-item">Speed Ramping</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title fade-in">Portofolio saya</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-image">🛍️</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Aktifitas</h3>
+                        <p class="portfolio-description"> Saya aktif mengikuti berbagai event, khususnya dengan berperan sebagai panitia.</p> 
+                    </div>
+                </div>
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-image">📊</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Project sekolah</h3>
+                        <p class="portfolio-description">Saya pernah mengikuti project kejurusan sekolah dengan Arduino, hingga hasil karya saya dimuat di Tribun Kaltim sebagai sarana motivasi bagi pelajar lain.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Contact Section dengan WhatsApp -->
+<section id="contact" class="contact">
+    <div class="container">
+        <h2 class="section-title fade-in">Contact us</h2>
+        <form class="contact-form fade-in" onsubmit="sendWhatsApp(event)">
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" name="message" required placeholder="Tulis pesan Anda di sini..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Kirim via WhatsApp</button>
+        </form>
+        
+        <!-- Atau bisa tambahkan tombol langsung WhatsApp -->
+        <div class="whatsapp-direct fade-in" style="text-align: center; margin-top: 30px;">
+            <p>Atau hubungi langsung:</p>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20bertanya" 
+               target="_blank" 
+               class="whatsapp-btn"
+               style="display: inline-block; background: #25D366; color: white; padding: 12px 24px; text-decoration: none; border-radius: 25px; font-weight: bold;">
+                📱 WhatsApp Langsung
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Ganti dengan nomor WhatsApp Anda (format: 6281234567890)
+    const WHATSAPP_NUMBER = "6282256207788"; // Ganti dengan nomor Anda
+    
+    // Function untuk kirim ke WhatsApp
+    function sendWhatsApp(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        
+        // Format pesan WhatsApp
+        const whatsappMessage = `Halo! Saya ingin menghubungi Anda.
+
+*Nama:* ${name}
+*Email:* ${email}
+*Pesan:* ${message}
+
+Terima kasih!`;
+        
+        // Encode pesan untuk URL
+        const encodedMessage = encodeURIComponent(whatsappMessage);
+        
+        // Buka WhatsApp
+        const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+        window.open(whatsappURL, '_blank');
+        
+        // Reset form setelah kirim
+        event.target.reset();
+    }
+
+    // Modal Functions
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+
+    function closeModal(modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Enable scrolling
+    }
+
+    // Event listeners for modal close buttons
+    document.addEventListener('DOMContentLoaded', () => {
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.close');
+        
+        // Close button event listeners
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const modal = e.target.closest('.modal');
+                closeModal(modal);
+            });
+        });
+        
+        // Close modal when clicking outside
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal);
+                }
+            });
+        });
+        
+        // Close modal with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        closeModal(modal);
+                    }
+                });
+            }
+        });
+    });
+
+    // Script lainnya tetap sama...
+    function scrollToSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        section.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => observer.observe(el));
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const skillCards = document.querySelectorAll('.skill-card');
+        skillCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const portfolioCards = document.querySelectorAll('.portfolio-card');
+        portfolioCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const title = document.querySelector('.home h1');
+        if (title) {
+            const originalText = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    title.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            
+            setTimeout(typeWriter, 1000);
+        }
+    });
+
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const backgrounds = document.querySelectorAll('.home, .contact');
+        
+        backgrounds.forEach(bg => {
+            const rate = scrolled * -0.5;
+            bg.style.backgroundPosition = `center ${rate}px`;
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const profileImg = document.querySelector('.profile-img');
+        if (profileImg) {
+            let floatDirection = 1;
+            
+            setInterval(() => {
+                const currentTransform = profileImg.style.transform || 'translateY(0px)';
+                const currentY = parseInt(currentTransform.match(/-?\d+/) || [0])[0];
+                
+                if (currentY >= 10) floatDirection = -1;
+                if (currentY <= -10) floatDirection = 1;
+                
+                profileImg.style.transform = `translateY(${currentY + floatDirection}px)`;
+            }, 100);
+        }
+    });
+</script>
+</body>
+</html>
